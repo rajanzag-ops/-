@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Умный Конспект — AI-приложение для автоматической генерации конспектов, тестов и глоссариев из лекций и учебных материалов">
+    <meta name="keywords" content="образование, конспект, AI, искусственный интеллект, учеба, студент, лекции, тесты">
+    <meta name="author" content="SmartNotes AI">
+    <meta property="og:title" content="Умный Конспект — Ваш AI-помощник для учебы">
+    <meta property="og:description" content="Превращаем лекции в знания за секунды">
+    <meta property="og:type" content="website">
+    <title>Умный Конспект — Ваш персональный AI-помощник для учебы</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* ===== CSS VARIABLES & RESET ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+            --shadow: 0 10px 40px rgba(99, 102, 241, 0.15);
+            --shadow-hover: 0 20px 60px rgba(99, 102, 241, 0.25);
+            --transition: all 0.3s ease;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            padding: 0.5rem;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            margin-top: 70px;
+            min-height: calc(100vh - 70px);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%), url('') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            background: var(--white);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease 0.4s both;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        section { padding: clamp(3rem, 8vw, 5rem) 2rem; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about { background: var(--bg-light); }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .about-content { grid-template-columns: 1fr 1fr; }
+        }
+
+        .about-text h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            aspect-ratio: 4/3;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image svg {
+            width: 80%;
+            height: auto;
+            opacity: 0.9;
+        }
+
+        /* ===== TRANSFORMATION SECTION ===== */
+        .transformation { background: var(--white); }
+
+        .transformation-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .transformation-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .transformation-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .transformation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .transformation-card i {
+            font-size: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .transformation-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .transformation-card p { color: var(--text-light); }
+
+        /* ===== FEATURES SECTION ===== */
+        .features { background: var(--bg-light); }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (min-width: 640px) {
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .features-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-card:hover::before { transform: scaleX(1); }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon { transform: rotateY(360deg); }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* ===== ADVANTAGES SECTION ===== */
+        .advantages { background: var(--white); }
+
+        .advantages-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .advantages-list { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .advantage-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: var(--transition);
+            align-items: flex-start;
+        }
+
+        .advantage-item:hover {
+            background: var(--bg-light);
+            transform: translateX(10px);
+        }
+
+        .advantage-icon {
+            min-width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .advantage-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .advantage-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+        }
+
+        .testimonials .section-title,
+        .testimonials .section-subtitle { color: var(--white); }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .testimonial-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-info .stars {
+            color: #fbbf24;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            line-height: 1.8;
+            opacity: 0.95;
+            font-size: 0.95rem;
+        }
+
+        /* ===== FAQ SECTION ===== */
+        .faq { background: var(--bg-light); }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: var(--transition);
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .faq-question:hover { background: var(--bg-light); }
+
+        .faq-question i {
+            transition: var(--transition);
+            color: var(--primary);
+        }
+
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+
+        /* ===== PRICING SECTION ===== */
+        .pricing { background: var(--white); }
+
+        .pricing-card {
+            max-width: 500px;
+            margin: 3rem auto;
+            background: var(--gradient);
+            padding: clamp(2rem, 5vw, 3rem);
+            border-radius: 30px;
+            text-align: center;
+            color: var(--white);
+            box-shadow: var(--shadow-hover);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: 'BEST';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: #fbbf24;
+            color: var(--text-dark);
+            padding: 0.5rem 3rem;
+            transform: rotate(45deg);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .pricing-card h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: clamp(3rem, 8vw, 4rem);
+            font-weight: 800;
+            margin: 2rem 0;
+            line-height: 1;
+        }
+
+        .price span {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+            padding: 0 1rem;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .pricing-features li i {
+            color: #10b981;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .pricing-card .btn {
+            background: var(--white);
+            color: var(--primary);
+            margin-top: 2rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-content { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #94a3b8;
+            text-decoration: none;
+            line-height: 2;
+            transition: var(--transition);
+            display: block;
+        }
+
+        .footer-section a:hover { color: var(--white); }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            z-index: 999;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== RESPONSIVE UTILITIES ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--white);
+                padding: 2rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                gap: 1rem;
+            }
+
+            .nav-links.active { display: flex; }
+
+            .mobile-menu-btn { display: block; }
+
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 2rem; }
+
+            section { padding: 3rem 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.75rem; }
+            .btn { padding: 0.875rem 2rem; font-size: 1rem; }
+            .price { font-size: 3rem; }
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <nav role="navigation" aria-label="Главное меню">
+            <a href="#" class="logo" aria-label="Умный Конспект — на главную">
+                <i class="fas fa-brain" aria-hidden="true"></i>
+                Умный Конспект
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">О приложении</a></li>
+                <li><a href="#features">Возможности</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#testimonials">Отзывы</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#pricing">Цена</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Превращаем лекции в знания за секунды</h1>
+            <p>AI-приложение для автоматической генерации структурированных конспектов, тестов и глоссариев из ваших учебных материалов</p>
+            <a href="https://senior-full-stack--rajanzag.replit.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-rocket" aria-hidden="true"></i>
+                Открыть приложение
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about" data-aos="fade-up">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Ваш персональный AI-помощник для учебы</h2>
+                    <p>«Умный Конспект» — это инновационное образовательное приложение, которое использует передовые технологии искусственного интеллекта для автоматизации процесса обучения.</p>
+                    <p>Просто загрузите текст лекции, статью или учебный материал — и приложение мгновенно создаст структурированный конспект с выделением ключевых терминов, кратким содержанием и проверочными вопросами.</p>
+                    <p>Экономьте время на рутинном конспектировании и сосредоточьтесь на главном — понимании и запоминании материала.</p>
+                </div>
+                <div class="about-image" role="img" aria-label="Иллюстрация работы приложения">
+                    <!-- Inline SVG placeholder -->
+                    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="400" height="300" fill="rgba(255,255,255,0.1)" rx="20"/>
+                        <circle cx="200" cy="100" r="40" fill="rgba(255,255,255,0.3)"/>
+                        <rect x="80" y="160" width="240" height="20" rx="10" fill="rgba(255,255,255,0.2)"/>
+                        <rect x="100" y="190" width="200" height="15" rx="7" fill="rgba(255,255,255,0.15)"/>
+                        <rect x="120" y="215" width="160" height="15" rx="7" fill="rgba(255,255,255,0.15)"/>
+                        <rect x="140" y="240" width="120" height="15" rx="7" fill="rgba(255,255,255,0.15)"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformation Section -->
+    <section class="transformation" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">От хаоса к системе</h2>
+            <p class="section-subtitle">Мы помогаем вам превратить разрозненную информацию в четкую структуру знаний</p>
+            
+            <div class="transformation-grid">
+                <div class="transformation-card">
+                    <i class="fas fa-arrow-down" aria-hidden="true"></i>
+                    <h3>Точка А</h3>
+                    <p>Горы неструктурированных конспектов, отсутствие времени на систематизацию, сложность подготовки к экзаменам</p>
+                </div>
+                <div class="transformation-card">
+                    <i class="fas fa-magic" aria-hidden="true"></i>
+                    <h3>Процесс</h3>
+                    <p>AI анализирует материал, выделяет главное, создает структуру, генерирует тесты и объясняет сложные термины</p>
+                </div>
+                <div class="transformation-card">
+                    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                    <h3>Точка Б</h3>
+                    <p>Готовые конспекты, уверенность в знаниях, экономия времени, отличные оценки и глубокое понимание предмета</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Возможности приложения</h2>
+            <p class="section-subtitle">Все инструменты для эффективного обучения в одном месте</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>AI-суммаризация</h3>
+                    <p>Автоматическое создание краткого содержания лекций и статей с сохранением всех ключевых идей и фактов</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Глоссарий терминов</h3>
+                    <p>Интеллектуальное выделение специальных терминов с простыми и понятными определениями</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Тесты для самопроверки</h3>
+                    <p>Генерация проверочных вопросов с вариантами ответов и подробными пояснениями</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <h3>Загрузка файлов</h3>
+                    <p>Поддержка PDF, DOCX, TXT форматов. Загрузка аудиолекций с автоматической транскрибацией</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Экспорт в любые форматы</h3>
+                    <p>Скачивание конспектов в PDF, DOCX, Markdown для печати или дальнейшего использования</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Офлайн-доступ</h3>
+                    <p>Сохранение конспектов на устройстве для работы без интернета в любое время</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section class="advantages" id="advantages" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <p class="section-subtitle">Отличия от других образовательных приложений</p>
+            
+            <div class="advantages-list">
+                <div class="advantage-item">
+                    <div class="advantage-icon" aria-hidden="true">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Молниеносная скорость</h3>
+                        <p>Генерация конспекта за 3-5 секунд благодаря оптимизированным AI-моделям и асинхронной обработке</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-item">
+                    <div class="advantage-icon" aria-hidden="true">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Адаптивное обучение</h3>
+                        <p>Выбор режима подачи материала: кратко, для экзамена, академический стиль или объяснение для новичка</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-item">
+                    <div class="advantage-icon" aria-hidden="true">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Безопасность данных</h3>
+                        <p>Шифрование всех материалов, соответствие 152-ФЗ, хранение данных на защищенных серверах</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-item">
+                    <div class="advantage-icon" aria-hidden="true">
+                        <i class="fas fa-ruble-sign"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Доступная цена</h3>
+                        <p>Всего 100 рублей за неограниченный доступ ко всем функциям. Дешевле чашки кофе!</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-item">
+                    <div class="advantage-icon" aria-hidden="true">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Синхронизация</h3>
+                        <p>Автоматическая синхронизация между мобильным приложением и веб-кабинетом на всех устройствах</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-item">
+                    <div class="advantage-icon" aria-hidden="true">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>Командный режим</h3>
+                        <p>Возможность совместной работы над конспектами в учебных группах и проектах</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Что говорят наши пользователи</h2>
+            <p class="section-subtitle">Реальные отзывы студентов и преподавателей</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar" aria-hidden="true">АК</div>
+                        <div class="testimonial-info">
+                            <h4>Анна К.</h4>
+                            <div class="stars" aria-label="5 из 5 звёзд">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">«Приложение просто спасло меня во время сессии! Загружаю лекции за 5 минут до экзамена, получаю готовый конспект с вопросами. Сдала все на отлично!»</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar" aria-hidden="true">ДМ</div>
+                        <div class="testimonial-info">
+                            <h4>Дмитрий М.</h4>
+                            <div class="stars" aria-label="5 из 5 звёзд">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">«Как преподаватель, использую для создания раздаточных материалов. Экономлю часы времени. Студенты в восторге от структурированных конспектов.»</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar" aria-hidden="true">ЕС</div>
+                        <div class="testimonial-info">
+                            <h4>Елена С.</h4>
+                            <div class="stars" aria-label="4.5 из 5 звёзд">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">«Очень удобно, что можно работать офлайн. Сохраняю все конспекты в приложении и повторяю материал в метро по дороге на учебу.»</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Часто задаваемые вопросы</h2>
+            <p class="section-subtitle">Ответы на популярные вопросы о приложении</p>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq1">
+                        <span>Как работает AI-генерация конспектов?</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq1">
+                        <p>Приложение использует современные большие языковые модели (LLM) для анализа текста. ИИ выделяет ключевые идеи, структурирует информацию, создает глоссарий терминов и генерирует проверочные вопросы. Весь процесс занимает 3-5 секунд.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq2">
+                        <span>Какие форматы файлов поддерживаются?</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq2">
+                        <p>Вы можете загружать файлы в форматах PDF, DOCX, TXT. Также доступна функция транскрибации аудиолекций (MP3, WAV, M4A). Максимальный размер файла — 5 МБ для бесплатной версии и 20 МБ для премиум.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq3">
+                        <span>Безопасны ли мои данные?</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq3">
+                        <p>Да, мы используем сквозное шифрование, храним данные на защищенных серверах в соответствии с 152-ФЗ. Ваши материалы не передаются третьим лицам и не используются для обучения ИИ-моделей без вашего согласия.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq4">
+                        <span>Могу ли я использовать приложение без интернета?</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq4">
+                        <p>Да! Все созданные конспекты автоматически сохраняются в локальном хранилище устройства. Вы можете просматривать их, проходить тесты и работать с материалами офлайн. Для генерации новых конспектов требуется подключение к интернету.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq5">
+                        <span>Есть ли пробный период?</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq5">
+                        <p>Да, бесплатная версия включает 5 генераций конспектов в день. Этого достаточно, чтобы оценить возможности приложения. Премиум-подписка стоит 100 рублей в месяц и снимает все ограничения.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq6">
+                        <span>Как отменить подписку?</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq6">
+                        <p>Вы можете отменить подписку в любой момент через личный кабинет на сайте или в настройках приложения. Доступ к премиум-функциям сохранится до конца оплаченного периода.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Простая и честная цена</h2>
+            <p class="section-subtitle">Инвестируйте в свое образование по доступной стоимости</p>
+            
+            <div class="pricing-card">
+                <h3>Премиум подписка</h3>
+                <div class="price">100 <span>₽/месяц</span></div>
+                <p>Полный доступ ко всем функциям приложения</p>
+                
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Безлимитная генерация конспектов</li>
+                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Загрузка файлов до 20 МБ</li>
+                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Аудио-транскрибация лекций</li>
+                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Экспорт в PDF, DOCX, Markdown</li>
+                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Офлайн-библиотека без ограничений</li>
+                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Приоритетная поддержка 24/7</li>
+                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Синхронизация на всех устройствах</li>
+                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Командный доступ (до 5 человек)</li>
+                </ul>
+                
+                <a href="https://senior-full-stack--rajanzag.replit.app/" 
+                   class="btn" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   aria-label="Перейти к оплате подписки за 100 рублей в месяц">
+                    <i class="fas fa-credit-card" aria-hidden="true"></i>
+                    Оплатить сейчас
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>О приложении</h4>
+                <p>«Умный Конспект» — ваш ИИ-помощник для эффективного обучения. Превращаем лекции в знания за секунды.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="VK"><i class="fab fa-vk" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    <a href="mailto:support@smartnotes.ai" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Разделы</h4>
+                <p><a href="#about">О приложении</a></p>
+                <p><a href="#features">Возможности</a></p>
+                <p><a href="#pricing">Цена</a></p>
+                <p><a href="#faq">FAQ</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Поддержка</h4>
+                <p><a href="#">Центр помощи</a></p>
+                <p><a href="https://senior-full-stack--rajanzag.replit.app/" target="_blank" rel="noopener noreferrer">Скачать приложение</a></p>
+                <p><a href="#">Статус сервиса</a></p>
+                <p><a href="mailto:support@smartnotes.ai">support@smartnotes.ai</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Документы</h4>
+                <p><a href="#">Политика конфиденциальности</a></p>
+                <p><a href="#">Условия использования</a></p>
+                <p><a href="#">Публичная оферта</a></p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> Умный Конспект (SmartNotes AI). Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" aria-label="Прокрутить наверх">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', () => {
+            // AOS Animation
+            AOS.init({ duration: 800, once: true, offset: 100, disable: 'mobile' });
+
+            // Set current year in footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // ===== MOBILE MENU TOGGLE =====
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+                mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking a link
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // ===== SCROLL TO TOP BUTTON =====
+            const scrollTopBtn = document.getElementById('scrollTop');
+            const header = document.getElementById('header');
+
+            const handleScroll = () => {
+                const scrolled = window.pageYOffset;
+                if (scrolled > 300) {
+                    scrollTopBtn.classList.add('visible');
+                    header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    scrollTopBtn.classList.remove('visible');
+                    header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+                }
+            };
+
+            window.addEventListener('scroll', handleScroll, { passive: true });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ===== FAQ ACCORDION =====
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Close all
+                    faqItems.forEach(faqItem => {
+                        faqItem.classList.remove('active');
+                        faqItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    });
+
+                    // Toggle current
+                    if (!isActive) {
+                        item.classList.add('active');
+                        question.setAttribute('aria-expanded', 'true');
+                    }
+                });
+
+                // Keyboard accessibility
+                question.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        question.click();
+                    }
+                });
+            });
+
+            // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#' || href === '') return;
+                    
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        const headerOffset = 80;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // ===== BUTTON CLICK FEEDBACK =====
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (!href || href === '#' || href.includes('replit.app')) {
+                        // Allow external link to open
+                        return;
+                    }
+                    // Add visual feedback for internal actions
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Загрузка...';
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                    }, 1500);
+                });
+            });
+
+            // ===== ANALYTICS HOOK (placeholder) =====
+            document.querySelectorAll('a[href*="senior-full-stack--rajanzag.replit.app"]').forEach(link => {
+                link.addEventListener('click', () => {
+                    // Example: gtag('event', 'click_app_link', { event_category: 'engagement' });
+                    console.log('App link clicked:', link.href);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
